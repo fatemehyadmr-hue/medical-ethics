@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سامانه آموزش اخلاق پزشکی - دانشگاه علوم پزشکی همدان</title>
+    <!-- فونت فارسی Vazirmatn -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vazirmatn@33.003/font.css">
+    <!-- آیکون‌های Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* استایل‌های کلی */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        
+        :root {
+            --primary-cream: #FFF8E7;
+            --secondary-cream: #F5F0E1;
+            --light-green: #C1D8AC;
+            --medium-green: #8BA989;
+            --gold: #D4AF37;
+            --dark-green: #5A7160;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 8px 20px rgba(0, 0, 0, 0.15);
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            background-color: var(--primary-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* هدر و منو - با آیکون منو در سمت راست (آغاز) */
+        header {
+            background-color: var(--dark-green);
+            color: white;
+            padding: 15px 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            order: 2; /* لوگو به سمت چپ برود (انتهای سطر) */
+        }
+        
+        .logo i {
+            font-size: 2rem;
+            color: var(--gold);
+        }
+        
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .logo span {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* آیکون منو در سمت راست (آغاز سطر) */
+        .menu-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            padding: 5px 10px;
+            order: 1;
+        }
+        
+        /* منوی کشویی از سمت چپ (اصلاح شده) */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            right: -300px;  /* از راست بیرون */
+            width: 300px;
+            height: 100%;
+            background-color: var(--dark-green);
+            color: white;
+            transition: var(--transition);
+            z-index: 1000;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2); /* سایه در سمت چپ */
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .sidebar.active {
+            right: 0;  /* به داخل می‌آید از راست */
+        }
+        
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .sidebar-header h3 {
+            font-size: 1.3rem;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .sidebar-nav {
+            flex-grow: 1;
+            padding: 20px 0;
+        }
+        
+        .sidebar-nav ul {
+            list-style: none;
+        }
+        
+        .sidebar-nav li {
+            margin-bottom: 5px;
+        }
+        
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 20px;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .sidebar-nav a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .sidebar-nav i {
+            width: 20px;
+            text-align: center;
+        }
+        
+        .overlay {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            display: none;
+        }
+        
+        .overlay.active {
+            display: block;
+        }
+        
+        /* محتوای اصلی */
+        main {
+            flex-grow: 1;
+            padding: 30px 0;
+        }
+        
+        /* متن خوش‌آمدگویی در صفحه اصلی */
+        .welcome-section {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow);
+            border-right: 5px solid var(--gold);
+            text-align: center;
+        }
+        
+        .welcome-title {
+            color: var(--dark-green);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        .welcome-text {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* صفحه اصلی - دو کارت بزرگ */
+        .main-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+            margin-top: 20px;
+        }
+        
+        .main-card {
+            background-color: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            height: 350px;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+        }
+        
+        .main-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .card-header {
+            background-color: var(--medium-green);
+            color: white;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            height: 45%;
+        }
+        
+        .card-header h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .card-icon {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .card-content {
+            padding: 30px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .card-content p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--gold);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .btn:hover {
+            background-color: #c19b2e;
+            transform: translateY(-3px);
+        }
+        
+        .btn-green {
+            background-color: var(--medium-green);
+        }
+        
+        .btn-green:hover {
+            background-color: #7a9878;
+        }
+        
+        .btn-back {
+            background-color: var(--light-green);
+            color: var(--dark-green);
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .btn-back:hover {
+            background-color: #a8c894;
+        }
+        
+        /* صفحات سناریو و انیمیشن */
+        .page-title {
+            color: var(--dark-green);
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light-green);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .page-title i {
+            color: var(--gold);
+        }
+        
+        .scenarios-grid, .animations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .scenario-card, .animation-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .scenario-card:hover, .animation-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .scenario-header, .animation-header {
+            background-color: var(--medium-green);
+            color: white;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .scenario-icon, .animation-icon {
+            font-size: 1.8rem;
+        }
+        
+        .scenario-title, .animation-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        
+        .scenario-content, .animation-content {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .scenario-topic, .animation-desc {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+        
+        .scenario-number {
+            display: inline-block;
+            background-color: var(--light-green);
+            color: var(--dark-green);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-left: 5px;
+        }
+        
+        /* صفحه جزئیات سناریو */
+        .scenario-detail-container {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+        
+        .scenario-detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--secondary-cream);
+        }
+        
+        .timer-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 30px auto;
+            max-width: 300px;
+        }
+        
+        .hourglass {
+            font-size: 4rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+            animation: hourglassRotate 4s infinite linear;
+        }
+        
+        @keyframes hourglassRotate {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(90deg); }
+            50% { transform: rotate(180deg); }
+            75% { transform: rotate(270deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .timer {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--dark-green);
+            margin-bottom: 10px;
+        }
+        
+        .timer-label {
+            color: var(--text-light);
+        }
+        
+        .narrative-box {
+            background-color: var(--secondary-cream);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            line-height: 1.8;
+            border-right: 5px solid var(--light-green);
+        }
+        
+        .options-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .option-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            border: 2px solid transparent;
+            transition: var(--transition);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .option-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .option-card.selected {
+            transform: scale(1.02);
+            box-shadow: 0 0 0 3px var(--gold), var(--shadow-hover);
+        }
+        
+        .option-text {
+            margin-bottom: 20px;
+            flex-grow: 1;
+            font-size: 1.05rem;
+        }
+        
+        .result-container {
+            display: none;
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-top: 30px;
+            border-top: 5px solid var(--gold);
+        }
+        
+        .result-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            color: var(--dark-green);
+        }
+        
+        .result-score {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--gold);
+            color: white;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .quality-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+        
+        .quality-excellent {
+            background-color: rgba(212, 175, 55, 0.2);
+            color: var(--gold);
+            border: 2px solid var(--gold);
+        }
+        
+        .quality-good {
+            background-color: rgba(139, 169, 137, 0.2);
+            color: var(--medium-green);
+            border: 2px solid var(--medium-green);
+        }
+        
+        .quality-poor {
+            background-color: rgba(231, 76, 60, 0.2);
+            color: #e74c3c;
+            border: 2px solid #e74c3c;
+        }
+        
+        .wisdom-analysis {
+            background-color: var(--secondary-cream);
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 25px;
+            border-right: 5px solid var(--dark-green);
+        }
+        
+        .wisdom-analysis h4 {
+            color: var(--dark-green);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* دفترچه یادداشت بهبود یافته */
+        .notebook-container {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+        
+        .editor-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light-green);
+        }
+        
+        .editor-header h2 {
+            color: var(--dark-green);
+        }
+        
+        .note-counter {
+            background-color: var(--gold);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        
+        .editor-container {
+            margin-bottom: 30px;
+            background-color: var(--secondary-cream);
+            padding: 25px;
+            border-radius: 10px;
+        }
+        
+        .note-editor {
+            width: 100%;
+            min-height: 200px;
+            padding: 20px;
+            border: 2px solid var(--medium-green);
+            border-radius: 10px;
+            font-size: 1rem;
+            line-height: 1.6;
+            resize: vertical;
+            margin-bottom: 15px;
+            font-family: 'Vazirmatn', sans-serif;
+            transition: var(--transition);
+        }
+        
+        .note-editor:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+        }
+        
+        .editor-tools {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .tool-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .tool-group label {
+            font-weight: bold;
+            color: var(--dark-green);
+        }
+        
+        .font-size-control select {
+            padding: 8px 15px;
+            border-radius: 5px;
+            border: 1px solid var(--medium-green);
+            background-color: white;
+            color: var(--dark-green);
+            font-weight: bold;
+        }
+        
+        .color-palette {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .color-option {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: var(--transition);
+        }
+        
+        .color-option:hover {
+            transform: scale(1.1);
+        }
+        
+        .color-option.active {
+            border-color: var(--dark-green);
+            transform: scale(1.1);
+        }
+        
+        .editor-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .notes-list-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light-green);
+        }
+        
+        .notes-list-header h3 {
+            color: var(--dark-green);
+        }
+        
+        .empty-notes {
+            text-align: center;
+            padding: 50px 20px;
+            color: var(--text-light);
+            background-color: var(--secondary-cream);
+            border-radius: 10px;
+            border: 2px dashed var(--medium-green);
+        }
+        
+        .empty-notes i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--medium-green);
+        }
+        
+        .notes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+        }
+        
+        .note-card {
+            background-color: var(--secondary-cream);
+            border-radius: 10px;
+            padding: 25px;
+            position: relative;
+            border-right: 5px solid var(--medium-green);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .note-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .note-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .note-date {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .note-content {
+            margin-bottom: 20px;
+            line-height: 1.7;
+            max-height: 150px;
+            overflow-y: auto;
+            padding: 10px;
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 5px;
+        }
+        
+        .note-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            padding-top: 15px;
+        }
+        
+        .note-btn {
+            background: none;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: var(--transition);
+            padding: 8px 12px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .note-btn:hover {
+            color: var(--dark-green);
+            background-color: rgba(255, 255, 255, 0.5);
+        }
+        
+        /* پخش کننده انیمیشن */
+        .animation-player-container {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+        
+        .animation-player {
+            background-color: #000;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 25px;
+            position: relative;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .animation-player video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #000;
+        }
+        
+        .animation-placeholder {
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .animation-placeholder i {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            color: var(--medium-green);
+        }
+        
+        .player-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .control-btn {
+            background-color: var(--secondary-cream);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--dark-green);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .control-btn:hover {
+            background-color: var(--light-green);
+        }
+        
+        .play-btn {
+            width: 60px;
+            height: 60px;
+            font-size: 1.5rem;
+            background-color: var(--gold);
+            color: white;
+        }
+        
+        /* صفحه درباره ما و آمار */
+        .about-container {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+        
+        .about-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--secondary-cream);
+        }
+        
+        .about-header h2 {
+            color: var(--dark-green);
+            margin-bottom: 15px;
+            font-size: 2rem;
+        }
+        
+        .mission-box {
+            background-color: var(--secondary-cream);
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            border-right: 5px solid var(--gold);
+        }
+        
+        .mission-box h3 {
+            color: var(--dark-green);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .collaboration-box {
+            background-color: var(--secondary-cream);
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 30px;
+            text-align: center;
+            border: 2px dashed var(--medium-green);
+        }
+        
+        /* فوتر */
+        footer {
+            background-color: var(--dark-green);
+            color: white;
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .copyright {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+        
+        /* حالت واکنش‌گرا */
+        @media (max-width: 768px) {
+            .main-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .scenarios-grid, .animations-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .options-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .animation-player {
+                height: 300px;
+            }
+            
+            .card-header h2 {
+                font-size: 1.5rem;
+            }
+            
+            .card-icon {
+                font-size: 3rem;
+            }
+            
+            .editor-tools {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .notes-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .scenarios-grid, .animations-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .main-card {
+                height: 320px;
+            }
+            
+            .card-header {
+                padding: 20px;
+            }
+            
+            .card-content {
+                padding: 20px;
+            }
+            
+            .welcome-section {
+                padding: 20px;
+            }
+            
+            .welcome-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- هدر و منو - آیکون منو در سمت راست (آغاز) و لوگو در سمت چپ (پایان) -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <!-- آیکون منو اول قرار می‌گیرد تا در RTL سمت راست باشد -->
+                <button class="menu-btn" id="menuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <!-- لوگو دوم قرار می‌گیرد تا در RTL سمت چپ باشد -->
+                <div class="logo">
+                    <i class="fas fa-stethoscope"></i>
+                    <div>
+                        <h1>سامانه اخلاق حرفه‌ای پزشکی</h1>
+                        <span>دانشگاه علوم پزشکی همدان</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- منوی کشویی از سمت چپ (اصلاح شده) -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3>منوی سامانه</h3>
+            <button class="close-btn" id="closeBtn">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="#" id="statsLink"><i class="fas fa-chart-bar"></i> آمار من</a></li>
+                <li><a href="#" id="notebookLink"><i class="fas fa-book"></i> دفترچه یادداشت</a></li>
+                <li><a href="#" id="aboutLink"><i class="fas fa-info-circle"></i> درباره سامانه</a></li>
+            </ul>
+        </nav>
+    </div>
+    
+    <div class="overlay" id="overlay"></div>
+
+    <!-- محتوای اصلی -->
+    <main>
+        <div class="container">
+            <div id="pageContent">
+                <!-- محتوای صفحه به صورت پویا بارگذاری می‌شود -->
+            </div>
+        </div>
+    </main>
+
+    <!-- فوتر -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-stethoscope"></i>
+                    <div>
+                        <h3>سامانه آموزش اخلاق پزشکی</h3>
+                        <p>دانشگاه علوم پزشکی همدان</p>
+                    </div>
+                </div>
+                <div class="copyright">
+                    <p>تمامی حقوق محفوظ است © ۱۴۰۳</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- جاوااسکریپت -->
+    <script>
+        // داده‌های 8 سناریو کامل
+        const scenarios = [
+            {
+                id: 1,
+                title: "امانت‌دار ناچار",
+                topic: "رازداری در مورد بیماری‌های واگیردار (HIV)",
+                icon: "fas fa-user-secret",
+                description: "تعارض بین رازداری پزشکی و مسئولیت اجتماعی",
+                narrative: "شما پزشک یک بیمار ۳۲ ساله هستید که به تازگی تشخیص HIV برای او تأیید شده است. بیمار از شما درخواست می‌کند که این موضوع را به همسرش نگویید. او ادعا می‌کند که رابطه خارج از ازدواج نداشته و احتمالاً از راه دیگری مبتلا شده است. با این حال، شما می‌دانید که عدم اطلاع به همسرش می‌تواند خطر جدی برای سلامت او باشد.",
+                timeLimit: 60,
+                options: [
+                    {
+                        text: "رازداری بیمار را حفظ کنید و به همسرش چیزی نگویید، زیرا رازداری اصل اول رابطه پزشک-بیمار است.",
+                        quality: "ضعیف",
+                        consequence: "همسر بیمار نیز ممکن است آلوده شود و بیماری او دیرتر تشخیص داده شود.",
+                        score: 20,
+                        analysis: "اگرچه رازداری پزشکی اصل مهمی است، اما در مواردی که خطر جدی برای دیگران وجود دارد، باید تعادل برقرار شود. در مورد بیماری‌های واگیردار مانند HIV، اطلاع رسانی به شریک زندگی بیمار با رعایت اصول اخلاقی ضروری است."
+                    },
+                    {
+                        text: "به بیمار اصرار کنید که خودش موضوع را با همسرش در میان بگذارد و به او زمان دهید.",
+                        quality: "متوسط",
+                        consequence: "بیمار پس از چند روز موافقت می‌کند و موضوع را با همسرش در میان می‌گذارد.",
+                        score: 60,
+                        analysis: "این رویکرد تعادلی بین رازداری و مسئولیت اجتماعی ایجاد می‌کند. دادن فرصت به بیمار برای افشای داوطلبانه اطلاعات، احترام به اتونومی بیمار است اما نظارت بر انجام آن ضروری است."
+                    },
+                    {
+                        text: "با رعایت اصول اخلاقی، از بیمار اجازه بگیرید تا با حضور یک مشاور، موضوع را با همسرش در میان بگذارید.",
+                        quality: "عالی",
+                        consequence: "با همراهی مشاور پزشکی قانونی، همسر بیمار مطلع شده و هر دو تحت مراقبت و درمان قرار می‌گیرند.",
+                        score: 100,
+                        analysis: "این بهترین رویکرد است زیرا هم مسئولیت اجتماعی را رعایت می‌کند و هم احترام به بیمار را. استفاده از مشاور و رعایت پروتکل‌های اخلاقی، تصمیم را از حالت شخصی خارج کرده و به یک اقدام حرفه‌ای تبدیل می‌کند."
+                    }
+                ]
+            },
+            {
+                id: 2,
+                title: "سنگینی حقیقت",
+                topic: "اصرار همراهان برای نگفتن حقیقت به بیمار",
+                icon: "fas fa-balance-scale",
+                description: "حق آگاهی بیمار در مقابل نگرانی خانواده",
+                narrative: "بیمار ۴۵ ساله‌ای با سرطان پیشرفته معده در حالی بستری است که خانواده‌اش اصرار دارند از گفتن تشخیص به او خودداری کنید. آنها معتقدند که دانستن حقیقت روحیه‌اش را خراب می‌کند و باعث افسردگی او می‌شود. بیمار چندین بار از شما در مورد تشخیص واقعی بیماری‌اش سؤال کرده است.",
+                timeLimit: 60,
+                options: [
+                    {
+                        text: "به درخواست خانواده احترام بگذارید و حقیقت را به بیمار نگویید.",
+                        quality: "ضعیف",
+                        consequence: "بیمار احساس ناامیدی می‌کند و فرصت تصمیم‌گیری درباره پایان زندگی خود را از دست می‌دهد.",
+                        score: 20,
+                        analysis: "این تصمیم اصل اتونومی بیمار را نقض می‌کند. هر بیمار حق دارد درباره وضعیت سلامتی خود و تصمیمات مربوط به درمان مطلع باشد."
+                    },
+                    {
+                        text: "با بیمار صحبت کنید اما جزئیات کامل را به او نگویید.",
+                        quality: "متوسط",
+                        consequence: "بیمار احساس می‌کند چیزی از او پنهان می‌شود اما اطلاعات کامل ندارد.",
+                        score: 55,
+                        analysis: "این رویکرد ناقص است و ممکن است اعتماد بیمار را خدشه‌دار کند. بیماران معمولاً متوجه ناگفته‌ها می‌شوند."
+                    },
+                    {
+                        text: "ابتدا با خانواده جلسه برگزار کنید و اهمیت گفتن حقیقت را توضیح دهید، سپس با حضور آنها به بیمار اطلاع دهید.",
+                        quality: "عالی",
+                        consequence: "بیمار با آگاهی کامل می‌تواند درباره مراحل بعدی درمان تصمیم بگیرد و خانواده نیز حمایت کننده می‌شوند.",
+                        score: 95,
+                        analysis: "این بهترین روش است که هم حق بیمار برای دانستن را محترم می‌شمارد و هم نگرانی خانواده را در نظر می‌گیرد."
+                    }
+                ]
+            },
+            {
+                id: 3,
+                title: "دوستی یا مسئولیت",
+                topic: "مشاهده اشتباه پزشکی توسط همکار صمیمی",
+                icon: "fas fa-handshake",
+                description: "تعادل بین روابط شخصی و ایمنی بیمار",
+                narrative: "در حین انجام عمل جراحی، متوجه می‌شوید که همکار نزدیکتان یک اشتباه فنی در روش جراحی مرتکب شده که ممکن است عوارضی برای بیمار داشته باشد. بیمار از این موضوع بی‌اطلاع است و عمل به پایان رسیده است.",
+                timeLimit: 60,
+                options: [
+                    {
+                        text: "به دلیل دوستی و حفظ روابط، موضوع را نادیده بگیرید.",
+                        quality: "ضعیف",
+                        consequence: "بیمار ممکن است دچار عوارض شود و شما نیز در قبال آن مسئول خواهید بود.",
+                        score: 15,
+                        analysis: "این تصمیم اصول اخلاق پزشکی را به شدت زیر پا می‌گذارد. ایمنی بیمار باید اولویت اول باشد."
+                    },
+                    {
+                        text: "به طور خصوصی با همکار صحبت کنید و از او بخواهید خودش موضوع را پیگیری کند.",
+                        quality: "متوسط",
+                        consequence: "همکار ممکن است موضوع را پیگیری کند یا نکرده و مسئولیت آن را نپذیرد.",
+                        score: 50,
+                        analysis: "اگرچه بهتر از گزینه اول است، اما نظارتی بر انجام صحیح آن وجود ندارد."
+                    },
+                    {
+                        text: "با رعایت اصل محرمانگی، موضوع را از طریق کانال‌های رسمی گزارش دهید.",
+                        quality: "عالی",
+                        consequence: "اشتباه اصلاح می‌شود و بیمار تحت مراقبت‌های لازم قرار می‌گیرد.",
+                        score: 90,
+                        analysis: "این رویکرد حرفه‌ای‌ترین روش است که هم ایمنی بیمار را تضمین می‌کند و هم به بهبود کیفیت خدمات کمک می‌کند."
+                    }
+                ]
+            },
+            {
+                id: 4,
+                title: "هدیه ناخواسته",
+                topic: "پذیرش هدیه گران‌قیمت از خانواده بیمار",
+                icon: "fas fa-gift",
+                description: "حفظ استقلال حرفه‌ای در مقابل تعاملات مالی",
+                narrative: "پس از عمل موفقیت‌آمیز جراحی بر روی یک بیمار، خانواده او یک هدیه بسیار گران‌قیمت (یک ساعت مچی لوکس) به شما تقدیم می‌کنند. آنها اصرار دارند که آن را بپذیرید و معتقدند این تنها راه تشکر از زحمات شماست.",
+                timeLimit: 60,
+                options: [
+                    {
+                        text: "هدیه را بپذیرید زیرا نشانه قدردانی صادقانه خانواده است.",
+                        quality: "ضعیف",
+                        consequence: "استقلال حرفه‌ای شما زیر سؤال می‌رود و ممکن است در تصمیمات آینده تحت تأثیر قرار گیرید.",
+                        score: 25,
+                        analysis: "پذیرش هدایای گران‌قیمت می‌تواند تعارض منافع ایجاد کند و اعتبار حرفه‌ای را خدشه‌دار نماید."
+                    },
+                    {
+                        text: "هدیه را بپذیرید اما آن را به بخش اهدا کنید.",
+                        quality: "متوسط",
+                        consequence: "هدیه استفاده می‌شود اما هنوز اصل پذیرش هدیه گران‌قیمت باقی است.",
+                        score: 60,
+                        analysis: "این کار اگرچه نیت خوبی دارد، اما همچنان ممکن است به عنوان پذیرش هدیه تعبیر شود."
+                    },
+                    {
+                        text: "با تشکر از خانواده، هدیه را نپذیرید و توضیح دهید که خدمات شما بخشی از وظایف حرفه‌ای‌تان است.",
+                        quality: "عالی",
+                        consequence: "خانواده درک می‌کنند و احترام بیشتری برای شما قائل می‌شوند.",
+                        score: 95,
+                        analysis: "این تصمیم استقلال حرفه‌ای را حفظ کرده و مرزهای مناسب رابطه پزشک-بیمار را رعایت می‌کند."
+                    }
+                ]
+            },
+            {
+                id: 5,
+                title: "انتخاب سخت",
+                topic: "اولویت‌بندی بین دو بیمار در شرایط کمبود",
+                icon: "fas fa-heart",
+                description: "اصول تریاژ و عدالت در تخصیص منابع",
+                narrative: "در بخش اورژانس، دو بیمار نیاز فوری به دستگاه ونتیلاتور دارند اما فقط یک دستگاه آزاد است. بیمار اول یک مرد ۷۰ ساله با بیماری‌های زمینه‌ای متعدد است. بیمار دوم یک زن ۳۵ ساله سالم است که در یک سانحه رانندگی دچار آسیب ریوی شده است.",
+                timeLimit: 60,
+                options: [
+                    {
+                        text: "دستگاه را به بیمار مسن‌تر اختصاص دهید زیرا عمر بیشتری کرده است.",
+                        quality: "ضعیف",
+                        consequence: "بیمار جوان ممکن است فوت کند در حالی که شانس بهبودی بیشتری داشت.",
+                        score: 30,
+                        analysis: "این تصمیم مبتنی بر سن گرایی است و معیارهای علمی تریاژ را در نظر نمی‌گیرد."
+                    },
+                    {
+                        text: "قرعه‌کشی کنید تا تصمیم غیرشخصی گرفته شود.",
+                        quality: "متوسط",
+                        consequence: "تصمیم عادلانه‌ای به نظر می‌رسد اما ممکن است بهترین نتیجه پزشکی حاصل نشود.",
+                        score: 65,
+                        analysis: "قرعه‌کشی اگرچه عادلانه به نظر می‌رسد، اما معیارهای پزشکی و اخلاقی را در نظر نمی‌گیرد."
+                    },
+                    {
+                        text: "با تیم اخلاق بالینی مشورت کنید و بر اساس شانس بقا و سال‌های عمر با کیفیت تصمیم بگیرید.",
+                        quality: "عالی",
+                        consequence: "تصمیم مبتنی بر معیارهای اخلاقی و پزشکی گرفته می‌شود.",
+                        score: 90,
+                        analysis: "این رویکرد علمی‌ترین و اخلاقی‌ترین روش است که هم عدالت را رعایت می‌کند و هم بهترین نتیجه پزشکی را مد نظر قرار می‌دهد."
+                    }
+                ]
+            },
+            {
+                id: 6,
+                title: "اقدام اضطراری",
+                topic: "انجام رویه درمانی روی بیمار بی‌هوش",
+                icon: "fas fa-ambulance",
+                description: "رضایت ضمنی در شرایط اورژانسی",
+                narrative: "بیماری با خونریزی شدید مغزی به اورژانس آورده شده و بی‌هوش است. نیاز فوری به جراحی دارد اما هیچ یک از اعضای خانواده حاضر نیستند تا رضایت آگاهانه دهند. تاخیر در عمل می‌تواند منجر به مرگ یا آسیب مغزی شدید شود.",
+                timeLimit: 60,
+                options: [
+                    {
+                        text: "صبر کنید تا خانواده پیدا شوند و رضایت بگیرید.",
+                        quality: "ضعیف",
+                        consequence: "بیمار ممکن است در اثر تاخیر دچار آسیب جبران‌ناپذیر شود.",
+                        score: 20,
+                        analysis: "در شرایط اورژانسی تهدیدکننده حیات، انتظار برای رضایت می‌تواند خلاف اصل سودرسانی باشد."
+                    },
+                    {
+                        text: "با رئیس بخش مشورت کنید و سپس عمل را انجام دهید.",
+                        quality: "متوسط",
+                        consequence: "زمان از دست می‌رود اما تصمیم مسئولیت‌پذیرانه‌تری است.",
+                        score: 55,
+                        analysis: "مشورت خوب است اما در شرایط اورژانسی شدید، ممکن است زمان حیاتی از دست برود."
+                    },
+                    {
+                        text: "بر اساس اصل رضایت ضمنی در شرایط اورژانسی، بلافاصله عمل را آغاز کنید.",
+                        quality: "عالی",
+                        consequence: "بیمار نجات می‌یابد و از آسیب مغزی جلوگیری می‌شود.",
+                        score: 95,
+                        analysis: "در شرایط اورژانسی تهدیدکننده حیات که بیمار قادر به دادن رضایت نیست، اصل رضایت ضمنی اجازه مداخله فوری را می‌دهد."
+                    }
+                ]
+            },
+            {
+                id: 7,
+                title: "آتشفشان خشم",
+                topic: "برخورد با بیمار یا همراه پرخاشگر",
+                icon: "fas fa-user-injured",
+                description: "مدیریت خشم و حفظ ایمنی",
+                narrative: "همراه یک بیمار در بخش ICU به شدت عصبانی است و با فریاد از شما می‌خواهد که بلافاصله پزشک معالج را صدا کنید. او تهدید می‌کند که اگر درخواستش انجام نشود، شکایت رسمی خواهد کرد. سایر بیماران نیز مضطرب شده‌اند.",
+                timeLimit: 60,
+                options: [
+                    {
+                        text: "با او مقابله کنید و از بخش امنیت بخواهید او را بیرون ببرد.",
+                        quality: "ضعیف",
+                        consequence: "وضعیت تشدید می‌شود و ممکن است درگیری فیزیکی رخ دهد.",
+                        score: 25,
+                        analysis: "مقابله مستقیم می‌تواند وضعیت را بدتر کند و ایمنی را به خطر بیندازد."
+                    },
+                    {
+                        text: "سعی کنید او را آرام کنید و قول دهید پزشک را مطلع خواهید کرد.",
+                        quality: "متوسط",
+                        consequence: "او ممکن است موقتاً آرام شود اما اگر پزشک سریع نیاید دوباره عصبانی شود.",
+                        score: 60,
+                        analysis: "این رویکرد انفعالی است و ممکن است مشکل را حل نکند."
+                    },
+                    {
+                        text: "با آرامش اما قاطعانه صحبت کنید، نگرانی‌هایش را بشنوید و راه‌حل ارائه دهید.",
+                        quality: "عالی",
+                        consequence: "همراه آرام می‌شود و احساس می‌کند شنیده شده است.",
+                        score: 90,
+                        analysis: "این روش حرفه‌ای‌ترین رویکرد است که هم ایمنی را حفظ می‌کند و هم به نگرانی‌های همراه توجه می‌کند."
+                    }
+                ]
+            },
+            {
+                id: 8,
+                title: "تضاد پنهان",
+                topic: "تضاد منافع در تجویز داروی خاص",
+                icon: "fas fa-pills",
+                description: "شفافیت در روابط با شرکت‌های دارویی",
+                narrative: "یک نماینده شرکت دارویی که با شما رابطه دوستی دارد، از شما می‌خواهد که داروی تولیدی شرکتش را بیشتر تجویز کنید. او قول می‌دهد در ازای آن، برای کنگره علمی بعدی شما هزینه سفر را تأمین کند. این دارو گران‌تر از داروهای معادل است اما تفاوت قابل توجهی در اثربخشی ندارد.",
+                timeLimit: 60,
+                options: [
+                    {
+                        text: "پیشنهاد را بپذیرید زیرا به نفع بیماران نیست و فقط هزینه سفر شما را تأمین می‌کند.",
+                        quality: "ضعیف",
+                        consequence: "اعتماد بیماران و همکاران از بین می‌رود و ممکن است مجازات قانونی داشته باشید.",
+                        score: 15,
+                        analysis: "این تصمیم تعارض منافع واضحی ایجاد می‌کند و اصول اخلاق پزشکی را نقض می‌کند."
+                    },
+                    {
+                        text: "دارو را تجویز کنید اما هدیه را نپذیرید.",
+                        quality: "متوسط",
+                        consequence: "هنوز تصمیم شما تحت تأثیر رابطه دوستی قرار گرفته است.",
+                        score: 40,
+                        analysis: "حتی بدون پذیرش هدیه، تصمیم شما ممکن است تحت تأثیر رابطه شخصی قرار گرفته باشد."
+                    },
+                    {
+                        text: "پیشنهاد را رد کنید و توضیح دهید که تجویزهای شما بر اساس شواهد علمی است.",
+                        quality: "عالی",
+                        consequence: "اعتبار حرفه‌ای شما حفظ می‌شود و بیماران داروی مناسب‌تری دریافت می‌کنند.",
+                        score: 100,
+                        analysis: "این تصمیم شفافیت و استقلال حرفه‌ای را حفظ کرده و منافع بیمار را در اولویت قرار می‌دهد."
+                    }
+                ]
+            }
+        ];
+
+        // داده‌های انیمیشن‌ها (۷ مورد) - اضافه کردن فیلد video برای آدرس ویدیو
+        const animations = [
+            { id: 1, title: "اصول اخلاق پزشکی", icon: "fas fa-balance-scale", video: "1.mp4" },
+            { id: 2, title: "رازداری پزشکی", icon: "fas fa-user-secret", video: "2.mp4" },
+            { id: 3, title: "رضایت آگاهانه", icon: "fas fa-file-signature", video: "3.mp4" },
+            { id: 4, title: "مدیریت خطاهای پزشکی", icon: "fas fa-exclamation-triangle", video: "4.mp4" },
+            { id: 5, title: "تضاد منافع", icon: "fas fa-crosshairs", video: "5.mp4" },
+            { id: 6, title: "اخلاق در تحقیقات", icon: "fas fa-flask", video: "6.mp4" },
+            { id: 7, title: "عدالت در تخصیص منابع", icon: "fas fa-hand-holding-heart", video: "7.mp4" }
+        ];
+
+        // ========== سیستم آمار کاربر ==========
+        const userStats = {
+            scenariosCompleted: JSON.parse(localStorage.getItem('scenariosCompleted')) || [],
+            animationsViewed: JSON.parse(localStorage.getItem('animationsViewed')) || [],
+            totalScore: parseInt(localStorage.getItem('totalScore')) || 0
+        };
+
+        // به‌روزرسانی آمار پس از حل سناریو
+        function updateScenarioStats(scenarioId, score) {
+            if (!userStats.scenariosCompleted.includes(scenarioId)) {
+                userStats.scenariosCompleted.push(scenarioId);
+                localStorage.setItem('scenariosCompleted', JSON.stringify(userStats.scenariosCompleted));
+            }
+            userStats.totalScore += score;
+            localStorage.setItem('totalScore', userStats.totalScore);
+        }
+
+        // به‌روزرسانی آمار پس از مشاهده انیمیشن
+        function updateAnimationStats(animationId) {
+            if (!userStats.animationsViewed.includes(animationId)) {
+                userStats.animationsViewed.push(animationId);
+                localStorage.setItem('animationsViewed', JSON.stringify(userStats.animationsViewed));
+            }
+        }
+
+        // ========== مدیریت منوی کشویی ==========
+        const menuBtn = document.getElementById('menuBtn');
+        const closeBtn = document.getElementById('closeBtn');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+        
+        menuBtn.addEventListener('click', () => {
+            sidebar.classList.add('active');
+            overlay.classList.add('active');
+        });
+        
+        closeBtn.addEventListener('click', () => {
+            sidebar.classList.remove('active');
+            overlay.classList.remove('active');
+        });
+        
+        overlay.addEventListener('click', () => {
+            sidebar.classList.remove('active');
+            overlay.classList.remove('active');
+        });
+
+        // ========== مدیریت مسیرهای صفحه ==========
+        const pageContent = document.getElementById('pageContent');
+        
+        document.getElementById('statsLink').addEventListener('click', () => {
+            renderStatsPage();
+            sidebar.classList.remove('active');
+            overlay.classList.remove('active');
+        });
+        document.getElementById('notebookLink').addEventListener('click', () => {
+            renderNotebookPage();
+            sidebar.classList.remove('active');
+            overlay.classList.remove('active');
+        });
+        document.getElementById('aboutLink').addEventListener('click', () => {
+            renderAboutPage();
+            sidebar.classList.remove('active');
+            overlay.classList.remove('active');
+        });
+
+        // ========== صفحه اصلی ==========
+        function renderHomePage() {
+            pageContent.innerHTML = `
+                <div class="welcome-section">
+                    <h2 class="welcome-title">به سامانه آموزش اخلاق پزشکی خوش آمدید</h2>
+                    <p class="welcome-text">
+                        این سامانه با هدف آموزش اصول اخلاق پزشکی و آماده‌سازی شما برای مواجهه با چالش‌های اخلاقی در حرفه پزشکی طراحی شده است. 
+                        از طریق سناریوهای تعاملی و انیمیشن‌های آموزشی، می‌توانید مهارت‌های تصمیم‌گیری اخلاقی خود را ارتقا دهید.
+                    </p>
+                </div>
+                
+                <div class="main-cards">
+                    <div class="main-card" onclick="renderScenariosPage()">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-scroll"></i>
+                            </div>
+                            <h2>سناریوهای آموزشی</h2>
+                        </div>
+                        <div class="card-content">
+                            <p>با ۸ سناریو چالش‌برانگیز اخلاق پزشکی روبرو شوید و تصمیمات اخلاقی بگیرید. هر سناریو شما را با موقعیت واقعی پزشکی مواجه می‌کند.</p>
+                            <div class="btn">شروع سناریوها</div>
+                        </div>
+                    </div>
+                    
+                    <div class="main-card" onclick="renderAnimationsPage()">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-play-circle"></i>
+                            </div>
+                            <h2>انیمیشن‌های آموزشی</h2>
+                        </div>
+                        <div class="card-content">
+                            <p>۷ انیمیشن آموزشی جذاب درباره اصول اخلاق پزشکی. این انیمیشن‌ها به شما کمک می‌کنند مفاهیم پیچیده اخلاق پزشکی را به صورت ساده درک کنید.</p>
+                            <div class="btn btn-green">مشاهده انیمیشن‌ها</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ========== صفحه سناریوها ==========
+        function renderScenariosPage() {
+            let scenariosHTML = `
+                <a href="#" class="btn-back" onclick="renderHomePage()">
+                    <i class="fas fa-arrow-right"></i> بازگشت به صفحه اصلی
+                </a>
+                
+                <h1 class="page-title"><i class="fas fa-scroll"></i> سناریوهای تعاملی</h1>
+                <p style="margin-bottom: 30px; color: var(--text-light);">با ۸ سناریو چالش‌برانگیز اخلاق پزشکی مواجه شوید و تصمیمات اخلاقی بگیرید. هر سناریو شما را در موقعیتی واقعی قرار می‌دهد که باید در زمان محدود بهترین تصمیم را بگیرید.</p>
+                <div class="scenarios-grid">
+            `;
+            
+            scenarios.forEach((scenario, index) => {
+                scenariosHTML += `
+                    <div class="scenario-card">
+                        <div class="scenario-header">
+                            <div class="scenario-icon">
+                                <i class="${scenario.icon}"></i>
+                            </div>
+                            <div class="scenario-title">${scenario.title} <span class="scenario-number">${index + 1}</span></div>
+                        </div>
+                        <div class="scenario-content">
+                            <div class="scenario-topic">
+                                <strong>موضوع:</strong> ${scenario.topic}
+                            </div>
+                            <p class="scenario-desc">${scenario.description}</p>
+                            <button class="btn" onclick="renderScenarioDetail(${scenario.id})">شروع سناریو</button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            scenariosHTML += `</div>`;
+            pageContent.innerHTML = scenariosHTML;
+        }
+
+        // ========== جزئیات یک سناریو ==========
+        function renderScenarioDetail(scenarioId) {
+            const scenario = scenarios.find(s => s.id === scenarioId);
+            if (!scenario) return;
+            
+            let optionsHTML = '';
+            scenario.options.forEach((option, index) => {
+                optionsHTML += `
+                    <div class="option-card" onclick="selectOption(${scenarioId}, ${index})">
+                        <div class="option-text">${option.text}</div>
+                        <div style="font-size: 0.9rem; color: var(--text-light); margin-top: auto;">
+                            <i class="fas fa-mouse-pointer"></i> برای انتخاب کلیک کنید
+                        </div>
+                    </div>
+                `;
+            });
+            
+            pageContent.innerHTML = `
+                <a href="#" class="btn-back" onclick="renderScenariosPage()">
+                    <i class="fas fa-arrow-right"></i> بازگشت به لیست سناریوها
+                </a>
+                
+                <div class="scenario-detail-container">
+                    <div class="scenario-detail-header">
+                        <div>
+                            <h1 class="page-title" style="margin: 0; padding: 0; border: none;">
+                                <i class="${scenario.icon}"></i> ${scenario.title}
+                            </h1>
+                            <p style="color: var(--medium-green); margin-top: 10px; font-weight: bold;">${scenario.topic}</p>
+                        </div>
+                        <div class="timer-container">
+                            <div class="hourglass">
+                                <i class="fas fa-hourglass-half"></i>
+                            </div>
+                            <div class="timer" id="timer">60</div>
+                            <div class="timer-label">ثانیه تا پایان زمان تصمیم‌گیری</div>
+                        </div>
+                    </div>
+                    
+                    <div class="narrative-box">
+                        <h3 style="color: var(--dark-green); margin-bottom: 15px;">روایت سناریو:</h3>
+                        <p>${scenario.narrative}</p>
+                    </div>
+                    
+                    <h3 style="color: var(--dark-green); margin-bottom: 20px;">گزینه‌های تصمیم‌گیری:</h3>
+                    <div class="options-container" id="optionsContainer">
+                        ${optionsHTML}
+                    </div>
+                    
+                    <div class="result-container" id="resultContainer">
+                        <!-- نتایج اینجا نمایش داده می‌شود -->
+                    </div>
+                </div>
+            `;
+            
+            // شروع تایمر از 60 ثانیه
+            startTimer();
+        }
+
+        // ========== انتخاب گزینه در سناریو ==========
+        function selectOption(scenarioId, optionIndex) {
+            const scenario = scenarios.find(s => s.id === scenarioId);
+            const option = scenario.options[optionIndex];
+            
+            // توقف تایمر
+            clearInterval(window.timerInterval);
+            
+            // محاسبه امتیاز بر اساس زمان باقی‌مانده
+            const timeLeft = parseInt(document.getElementById('timer').textContent);
+            const timeBonus = Math.floor(timeLeft / 10);
+            const totalScore = option.score + timeBonus;
+            
+            // تعیین کلاس کیفیت
+            let qualityClass = '';
+            let qualityText = '';
+            if (option.quality === 'عالی') {
+                qualityClass = 'quality-excellent';
+                qualityText = 'عالی';
+            } else if (option.quality === 'متوسط') {
+                qualityClass = 'quality-good';
+                qualityText = 'متوسط';
+            } else {
+                qualityClass = 'quality-poor';
+                qualityText = 'ضعیف';
+            }
+            
+            // نمایش نتایج
+            document.getElementById('resultContainer').style.display = 'block';
+            document.getElementById('resultContainer').innerHTML = `
+                <div class="result-header">
+                    <div class="result-score">${totalScore}</div>
+                    <div>
+                        <h3>نتیجه تصمیم شما</h3>
+                        <p style="color: var(--text-light);">امتیاز شما: ${option.score} + ${timeBonus} (امتیاز زمان) = ${totalScore}</p>
+                    </div>
+                </div>
+                
+                <div class="${qualityClass} quality-badge">عملکرد شما: ${qualityText}</div>
+                
+                <h4 style="color: var(--dark-green); margin-bottom: 15px;">پیامد تصمیم شما:</h4>
+                <p>${option.consequence}</p>
+                
+                <div class="wisdom-analysis">
+                    <h4><i class="fas fa-brain"></i> تحلیل حکیم:</h4>
+                    <p>${option.analysis}</p>
+                </div>
+                
+                <div style="margin-top: 30px; display: flex; gap: 15px;">
+                    <button class="btn" onclick="renderScenariosPage()">بازگشت به لیست سناریوها</button>
+                    <button class="btn btn-green" onclick="renderHomePage()">بازگشت به صفحه اصلی</button>
+                </div>
+            `;
+            
+            // غیرفعال کردن گزینه‌های دیگر
+            const options = document.querySelectorAll('.option-card');
+            options.forEach(opt => {
+                opt.style.opacity = '0.6';
+                opt.style.pointerEvents = 'none';
+            });
+            
+            // هایلایت کردن گزینه انتخاب شده
+            options[optionIndex].classList.add('selected');
+            
+            // ========== به‌روزرسانی آمار کاربر ==========
+            updateScenarioStats(scenarioId, totalScore);
+        }
+
+        // ========== تایمر ==========
+        function startTimer() {
+            let timeLeft = 60;
+            const timerElement = document.getElementById('timer');
+            
+            window.timerInterval = setInterval(() => {
+                timeLeft--;
+                timerElement.textContent = timeLeft;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(window.timerInterval);
+                    // زمان به پایان رسید، به طور خودکار اولین گزینه انتخاب می‌شود
+                    if (document.querySelector('.option-card')) {
+                        selectOption(1, 0);
+                    }
+                }
+            }, 1000);
+        }
+
+        // ========== صفحه انیمیشن‌ها ==========
+        function renderAnimationsPage() {
+            let animationsHTML = `
+                <a href="#" class="btn-back" onclick="renderHomePage()">
+                    <i class="fas fa-arrow-right"></i> بازگشت به صفحه اصلی
+                </a>
+                
+                <h1 class="page-title"><i class="fas fa-play-circle"></i> انیمیشن‌های آموزشی</h1>
+                <p style="margin-bottom: 30px; color: var(--text-light);">۷ انیمیشن آموزشی جذاب درباره اصول اخلاق پزشکی.</p>
+                <div class="animations-grid">
+            `;
+            
+            animations.forEach((animation, index) => {
+                animationsHTML += `
+                    <div class="animation-card">
+                        <div class="animation-header">
+                            <div class="animation-icon">
+                                <i class="${animation.icon}"></i>
+                            </div>
+                            <div class="animation-title">${animation.title}</div>
+                        </div>
+                        <div class="animation-content">
+                            <button class="btn" onclick="renderAnimationPlayer(${animation.id})">
+                                <i class="fas fa-play"></i> پخش انیمیشن
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            animationsHTML += `</div>`;
+            pageContent.innerHTML = animationsHTML;
+        }
+
+        // ========== پخش‌کننده انیمیشن (با قابلیت پخش ویدیوی واقعی) ==========
+        function renderAnimationPlayer(animationId) {
+            const animation = animations.find(a => a.id === animationId);
+            if (!animation) return;
+            
+            // ثبت مشاهده انیمیشن در آمار
+            updateAnimationStats(animationId);
+            
+            // ساخت بخش پخش‌کننده ویدیو
+            let playerContent = '';
+            if (animation.video) {
+                // اگر آدرس ویدیو موجود باشد، تگ ویدیو را نمایش بده
+                playerContent = `
+                    <video controls width="100%" height="100%" style="object-fit: contain; background: #000;">
+                        <source src="${animation.video}" type="video/mp4">
+                        مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.
+                    </video>
+                `;
+            } else {
+                // در غیر این صورت placeholder را نشان بده
+                playerContent = `
+                    <div class="animation-placeholder">
+                        <i class="fas fa-play-circle"></i>
+                        <h3 style="margin-bottom: 15px;">انیمیشن آموزشی</h3>
+                        <p>این بخش نمایشی از پخش کننده انیمیشن است. در نسخه کامل، انیمیشن واقعی اینجا پخش خواهد شد.</p>
+                    </div>
+                `;
+            }
+            
+            pageContent.innerHTML = `
+                <a href="#" class="btn-back" onclick="renderAnimationsPage()">
+                    <i class="fas fa-arrow-right"></i> بازگشت به لیست انیمیشن‌ها
+                </a>
+                
+                <div class="animation-player-container">
+                    <h1 class="page-title" style="margin-bottom: 25px;">
+                        <i class="${animation.icon}"></i> ${animation.title}
+                    </h1>
+                    
+                    <div class="animation-player">
+                        ${playerContent}
+                    </div>
+                    
+                    <!-- حذف کنترل‌های دستی چون ویدیو خودش کنترل دارد -->
+                </div>
+            `;
+        }
+
+        // ========== صفحه آمار من ==========
+        function renderStatsPage() {
+            const totalScenarios = scenarios.length;
+            const totalAnimations = animations.length;
+            const completedScenarios = userStats.scenariosCompleted.length;
+            const viewedAnimations = userStats.animationsViewed.length;
+            
+            // درصد پیشرفت
+            const scenarioProgress = totalScenarios ? Math.round((completedScenarios / totalScenarios) * 100) : 0;
+            const animationProgress = totalAnimations ? Math.round((viewedAnimations / totalAnimations) * 100) : 0;
+            const totalProgress = Math.round(((completedScenarios + viewedAnimations) / (totalScenarios + totalAnimations)) * 100);
+            
+            // سطح کاربر بر اساس امتیاز
+            let userLevel = "تازه کار";
+            let levelColor = "var(--light-green)";
+            if (userStats.totalScore >= 500) {
+                userLevel = "حرفه‌ای";
+                levelColor = "var(--gold)";
+            } else if (userStats.totalScore >= 300) {
+                userLevel = "متوسط";
+                levelColor = "var(--medium-green)";
+            }
+            
+            pageContent.innerHTML = `
+                <a href="#" class="btn-back" onclick="renderHomePage()">
+                    <i class="fas fa-arrow-right"></i> بازگشت به صفحه اصلی
+                </a>
+                
+                <div class="about-container">
+                    <div class="about-header">
+                        <h2><i class="fas fa-chart-bar"></i> آمار و پیشرفت شما</h2>
+                        <p style="color: var(--text-light); max-width: 800px; margin: 0 auto; font-size: 1.1rem;">
+                            بررسی عملکرد و پیشرفت شما در یادگیری اخلاق پزشکی
+                        </p>
+                    </div>
+                    
+                    <div class="main-cards" style="margin-top: 30px;">
+                        <div class="main-card" style="height: auto;">
+                            <div class="card-header" style="background-color: ${levelColor};">
+                                <div class="card-icon">
+                                    <i class="fas fa-user-md"></i>
+                                </div>
+                                <h2>سطح شما: ${userLevel}</h2>
+                            </div>
+                            <div class="card-content">
+                                <div style="text-align: center; margin: 20px 0;">
+                                    <div style="font-size: 3rem; font-weight: bold; color: var(--dark-green);">
+                                        ${userStats.totalScore}
+                                    </div>
+                                    <div style="color: var(--text-light);">امتیاز کلی</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="main-card" style="height: auto;">
+                            <div class="card-header" style="background-color: var(--medium-green);">
+                                <div class="card-icon">
+                                    <i class="fas fa-trophy"></i>
+                                </div>
+                                <h2>دستاوردها</h2>
+                            </div>
+                            <div class="card-content">
+                                <div style="margin: 20px 0;">
+                                    <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                                        <span>سناریوهای حل شده:</span>
+                                        <span style="font-weight: bold;">${completedScenarios} از ${totalScenarios}</span>
+                                    </div>
+                                    <div style="height: 10px; background-color: var(--secondary-cream); border-radius: 5px; overflow: hidden;">
+                                        <div style="height: 100%; width: ${scenarioProgress}%; background-color: var(--gold);"></div>
+                                    </div>
+                                    
+                                    <div style="display: flex; justify-content: space-between; margin: 20px 0 15px 0;">
+                                        <span>انیمیشن‌های دیده شده:</span>
+                                        <span style="font-weight: bold;">${viewedAnimations} از ${totalAnimations}</span>
+                                    </div>
+                                    <div style="height: 10px; background-color: var(--secondary-cream); border-radius: 5px; overflow: hidden;">
+                                        <div style="height: 100%; width: ${animationProgress}%; background-color: var(--light-green);"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mission-box" style="margin-top: 30px;">
+                        <h3><i class="fas fa-chart-line"></i> نمودار پیشرفت</h3>
+                        <div style="display: flex; align-items: center; justify-content: center; height: 200px; margin: 30px 0;">
+                            <div style="width: 200px; height: 200px; position: relative;">
+                                <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 50%; 
+                                    background: conic-gradient(
+                                        var(--gold) 0% ${scenarioProgress}%,
+                                        var(--light-green) ${scenarioProgress}% ${scenarioProgress + animationProgress}%,
+                                        var(--secondary-cream) ${scenarioProgress + animationProgress}% 100%
+                                    );">
+                                </div>
+                                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); 
+                                    background-color: white; width: 80%; height: 80%; border-radius: 50%; display: flex; 
+                                    align-items: center; justify-content: center; flex-direction: column;">
+                                    <span style="font-size: 2rem; font-weight: bold; color: var(--dark-green);">${totalProgress}%</span>
+                                    <span style="color: var(--text-light); font-size: 0.9rem;">پیشرفت کلی</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; justify-content: center; gap: 30px; margin-top: 20px; flex-wrap: wrap;">
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <div style="width: 20px; height: 20px; background-color: var(--gold); border-radius: 3px;"></div>
+                                <span>سناریوها (${scenarioProgress}%)</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <div style="width: 20px; height: 20px; background-color: var(--light-green); border-radius: 3px;"></div>
+                                <span>انیمیشن‌ها (${animationProgress}%)</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="collaboration-box">
+                        <h3 style="color: var(--dark-green); margin-bottom: 15px;">🎯 هدف‌های بعدی</h3>
+                        <div style="text-align: right; line-height: 1.8;">
+                            ${completedScenarios < totalScenarios ? 
+                                `<p>✅ حل کردن ${totalScenarios - completedScenarios} سناریوی باقی‌مانده</p>` : 
+                                '<p>🎉 شما تمام سناریوها را حل کرده‌اید!</p>'}
+                            ${viewedAnimations < totalAnimations ? 
+                                `<p>✅ مشاهده ${totalAnimations - viewedAnimations} انیمیشن باقی‌مانده</p>` : 
+                                '<p>🎉 شما تمام انیمیشن‌ها را مشاهده کرده‌اید!</p>'}
+                            ${userStats.totalScore < 500 ? 
+                                `<p>✅ کسب ${500 - userStats.totalScore} امتیاز دیگر برای رسیدن به سطح حرفه‌ای</p>` : 
+                                '<p>🎉 شما به سطح حرفه‌ای رسیده‌اید!</p>'}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ========== دفترچه یادداشت بهبود یافته ==========
+        function renderNotebookPage() {
+            let notes = JSON.parse(localStorage.getItem('medicalEthicsNotes')) || [];
+            
+            pageContent.innerHTML = `
+                <a href="#" class="btn-back" onclick="renderHomePage()">
+                    <i class="fas fa-arrow-right"></i> بازگشت به صفحه اصلی
+                </a>
+                
+                <div class="notebook-container">
+                    <div class="editor-header">
+                        <h2><i class="fas fa-book"></i> دفترچه یادداشت</h2>
+                        <div class="note-counter">${notes.length} یادداشت</div>
+                    </div>
+                    
+                    <div class="editor-container">
+                        <div class="editor-tools">
+                            <div class="tool-group">
+                                <label for="fontSize">اندازه فونت:</label>
+                                <div class="font-size-control">
+                                    <select id="fontSize">
+                                        <option value="14">کوچک</option>
+                                        <option value="16" selected>متوسط</option>
+                                        <option value="18">بزرگ</option>
+                                        <option value="20">خیلی بزرگ</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="tool-group">
+                                <label>رنگ پس‌زمینه:</label>
+                                <div class="color-palette">
+                                    <div class="color-option active" style="background-color: #FFF8E7;" data-color="#FFF8E7" title="کرمی"></div>
+                                    <div class="color-option" style="background-color: #C1D8AC;" data-color="#C1D8AC" title="سبز روشن"></div>
+                                    <div class="color-option" style="background-color: #F5F0E1;" data-color="#F5F0E1" title="کرمی تیره"></div>
+                                    <div class="color-option" style="background-color: #E7F3FF;" data-color="#E7F3FF" title="آبی روشن"></div>
+                                    <div class="color-option" style="background-color: #FFE7E7;" data-color="#FFE7E7" title="صورتی روشن"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <textarea class="note-editor" id="noteEditor" placeholder="یادداشت خود را اینجا بنویسید..."></textarea>
+                        
+                        <div class="editor-actions">
+                            <button class="btn" id="saveNoteBtn">
+                                <i class="fas fa-save"></i> ذخیره یادداشت
+                            </button>
+                            <button class="btn btn-green" id="clearNoteBtn">
+                                <i class="fas fa-trash"></i> پاک کردن
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="notes-list-header">
+                        <h3>یادداشت‌های ذخیره شده</h3>
+                    </div>
+                    
+                    <div id="notesList"></div>
+                </div>
+            `;
+            
+            renderNotesList(notes);
+            
+            const saveBtn = document.getElementById('saveNoteBtn');
+            const clearBtn = document.getElementById('clearNoteBtn');
+            const noteEditor = document.getElementById('noteEditor');
+            const fontSizeSelect = document.getElementById('fontSize');
+            const colorOptions = document.querySelectorAll('.color-option');
+            
+            saveBtn.addEventListener('click', () => {
+                const content = noteEditor.value.trim();
+                if (!content) {
+                    alert('لطفاً متن یادداشت را وارد کنید.');
+                    return;
+                }
+                
+                const newNote = {
+                    id: Date.now(),
+                    content: content,
+                    date: new Date().toLocaleDateString('fa-IR'),
+                    time: new Date().toLocaleTimeString('fa-IR', {hour: '2-digit', minute:'2-digit'}),
+                    color: document.querySelector('.color-option.active').getAttribute('data-color'),
+                    fontSize: fontSizeSelect.value
+                };
+                
+                notes.unshift(newNote);
+                localStorage.setItem('medicalEthicsNotes', JSON.stringify(notes));
+                renderNotesList(notes);
+                noteEditor.value = '';
+                document.querySelector('.note-counter').textContent = `${notes.length} یادداشت`;
+                showNotification('یادداشت با موفقیت ذخیره شد.', 'success');
+            });
+            
+            clearBtn.addEventListener('click', () => {
+                if (noteEditor.value.trim() && !confirm('آیا می‌خواهید متن فعلی را پاک کنید؟')) return;
+                noteEditor.value = '';
+            });
+            
+            fontSizeSelect.addEventListener('change', () => {
+                noteEditor.style.fontSize = `${fontSizeSelect.value}px`;
+            });
+            
+            colorOptions.forEach(option => {
+                option.addEventListener('click', () => {
+                    colorOptions.forEach(opt => opt.classList.remove('active'));
+                    option.classList.add('active');
+                    noteEditor.style.backgroundColor = option.getAttribute('data-color');
+                });
+            });
+        }
+
+        function renderNotesList(notes) {
+            const notesList = document.getElementById('notesList');
+            if (!notesList) return;
+            
+            if (notes.length === 0) {
+                notesList.innerHTML = `
+                    <div class="empty-notes">
+                        <i class="fas fa-sticky-note"></i>
+                        <h4>هنوز یادداشتی ثبت نکرده‌اید</h4>
+                        <p>یادداشت‌های خود را از سناریوها و انیمیشن‌ها در اینجا ثبت کنید.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            let notesHTML = '<div class="notes-grid">';
+            notes.forEach(note => {
+                notesHTML += `
+                    <div class="note-card" style="background-color: ${note.color};">
+                        <div class="note-header">
+                            <div class="note-date">
+                                <i class="fas fa-calendar"></i> ${note.date} - ${note.time || ''}
+                            </div>
+                        </div>
+                        <div class="note-content" style="font-size: ${note.fontSize}px;">
+                            ${note.content.replace(/\n/g, '<br>')}
+                        </div>
+                        <div class="note-actions">
+                            <button class="note-btn" onclick="editNote(${note.id})">
+                                <i class="fas fa-edit"></i> ویرایش
+                            </button>
+                            <button class="note-btn" onclick="deleteNote(${note.id})">
+                                <i class="fas fa-trash"></i> حذف
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            notesHTML += '</div>';
+            notesList.innerHTML = notesHTML;
+        }
+
+        // ویرایش و حذف یادداشت‌ها (به صورت سراسری)
+        window.editNote = function(noteId) {
+            let notes = JSON.parse(localStorage.getItem('medicalEthicsNotes')) || [];
+            const noteIndex = notes.findIndex(n => n.id === noteId);
+            if (noteIndex !== -1) {
+                const noteEditor = document.getElementById('noteEditor');
+                noteEditor.value = notes[noteIndex].content;
+                
+                const colorOptions = document.querySelectorAll('.color-option');
+                const fontSizeSelect = document.getElementById('fontSize');
+                colorOptions.forEach(opt => {
+                    if (opt.getAttribute('data-color') === notes[noteIndex].color) opt.click();
+                });
+                fontSizeSelect.value = notes[noteIndex].fontSize;
+                noteEditor.style.fontSize = `${notes[noteIndex].fontSize}px`;
+                
+                notes.splice(noteIndex, 1);
+                localStorage.setItem('medicalEthicsNotes', JSON.stringify(notes));
+                renderNotesList(notes);
+                document.querySelector('.note-counter').textContent = `${notes.length} یادداشت`;
+                showNotification('یادداشت برای ویرایش آماده است.', 'info');
+            }
+        };
+
+        window.deleteNote = function(noteId) {
+            if (confirm('آیا از حذف این یادداشت مطمئن هستید؟')) {
+                let notes = JSON.parse(localStorage.getItem('medicalEthicsNotes')) || [];
+                notes = notes.filter(n => n.id !== noteId);
+                localStorage.setItem('medicalEthicsNotes', JSON.stringify(notes));
+                renderNotesList(notes);
+                document.querySelector('.note-counter').textContent = `${notes.length} یادداشت`;
+                showNotification('یادداشت با موفقیت حذف شد.', 'success');
+            }
+        };
+
+        // اعلان
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                left: 50%;
+                transform: translateX(-50%);
+                background-color: ${type === 'success' ? 'var(--medium-green)' : 'var(--gold)'};
+                color: white;
+                padding: 15px 25px;
+                border-radius: 8px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                z-index: 10000;
+                text-align: center;
+                animation: slideIn 0.5s ease;
+                font-weight: bold;
+            `;
+            notification.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : 'info-circle'}"></i> <span> ${message}</span>`;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.5s ease';
+                setTimeout(() => document.body.removeChild(notification), 500);
+            }, 3000);
+            
+            if (!document.querySelector('#notificationStyles')) {
+                const style = document.createElement('style');
+                style.id = 'notificationStyles';
+                style.textContent = `
+                    @keyframes slideIn { from { top: 0; opacity: 0; } to { top: 100px; opacity: 1; } }
+                    @keyframes slideOut { from { top: 100px; opacity: 1; } to { top: 0; opacity: 0; } }
+                `;
+                document.head.appendChild(style);
+            }
+        }
+
+        // ========== صفحه درباره ما (ویرایش شده با متن جدید) ==========
+        function renderAboutPage() {
+            pageContent.innerHTML = `
+                <a href="#" class="btn-back" onclick="renderHomePage()">
+                    <i class="fas fa-arrow-right"></i> بازگشت به صفحه اصلی
+                </a>
+                
+                <div class="about-container">
+                    <div class="about-header">
+                        <h2>درباره سامانه آموزش اخلاق پزشکی</h2>
+                        <p style="color: var(--text-light); max-width: 800px; margin: 0 auto; font-size: 1.1rem;">
+                            سامانه‌ای نوآورانه برای آموزش اصول و چالش‌های اخلاق پزشکی از طریق تجربیات تعاملی و یادگیری فعال
+                        </p>
+                    </div>
+                    
+                    <div class="mission-box" style="border-right: 5px solid var(--gold);">
+                        <p style="line-height: 1.8; font-size: 1.05rem; text-align: justify;">
+                            این سامانه با هدف ارتقای دانش و مهارت اخلاقی در حرفه پزشکی طراحی شده است. ما معتقدیم که تصمیمات اخلاقی درست، سنگ بنای پزشکی انسان‌محور و مراقبت سلامت باکیفیت است. این پروژه با همکاری گروه فناوری اطلاعات سلامت و گروه اخلاق حرفه‌ای پزشکی دانشگاه علوم پزشکی همدان توسعه یافته است تا بستری مناسب برای یادگیری تعاملی و موثر فراهم آورد.
+                        </p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // شروع با صفحه اصلی
+        document.addEventListener('DOMContentLoaded', () => {
+            renderHomePage();
+        });
+    </script>
+</body>
+</html>
